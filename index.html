@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KOR newsletter</title>
+<meta name="claude:search" content="The first letter of KOR, a philosophy newsletter, laid out like a luxury marque's press release: a centred wordmark that gives way on scroll to a K monogram built from columns, a huge condensed uppercase headline, a full-width illustration of a Greek colonnade at dawn, a reading layout with a share and sources rail, a blue quotation block, coming letters and a subscribe band. Readers read the letter, open the image gallery, copy the text and sign up. Black, white and Egyptian blue. Also: editorial article page, newsroom template, essay on Socrates and open-mindedness.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23000'/%3E%3Cpath fill='%23fff' d='M4 4H20V9H16V39H20V44H4V39H8V9H4ZM30 4H46V9H43L30 24 43 39H46V44H30V39H33L20 24 33 9H30Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Barlow:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE   hushed occasion: a letter from a philosophy newsletter, set like a marque's newsroom
+   IDEA    the press release of a luxury house, rewritten as a dispatch from the Stoa
+   PICTURE illustrated colonnade at first light, the sun rising over the sea between its columns
+   COLOUR  black ground, white ink, Egyptian blue (the ancient world's pigment) as the one accent
+   TYPE    Barlow Condensed display, Barlow text, DM Mono labels
+   LAYOUT  full-width headline and hero; rail | text | margin below; 2 columns at 720px, stacked under 600px */
+:root{--bg:#000;--ink:#fff;--dim:rgba(255,255,255,.62);--line:rgba(255,255,255,.28);--blue:#1034a6;--g:clamp(16px,2vw,32px);color-scheme:dark}
+:root.light{--bg:#fff;--ink:#000;--dim:rgba(0,0,0,.6);--line:rgba(0,0,0,.22);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+:focus-visible{outline:2px solid #4d74ff;outline-offset:3px}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:12px;line-height:1.5;letter-spacing:.02em;text-transform:uppercase;font-weight:400}
+.wrap{max-width:1760px;margin:0 auto;padding-inline:max(var(--g),env(safe-area-inset-left,0px))}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,.75fr);column-gap:var(--g)}
+.pic{background:#05070d;overflow:hidden}
+.pic svg{display:block;width:100%;height:100%}
+.pill{display:inline-block;background:var(--ink);color:var(--bg);border-radius:99px;padding:1px 9px;font-size:11px}
+.dim{color:var(--dim)}
+/* header */
+#hd{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
+#hd.on{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:72px;gap:16px}
+.mk{justify-self:start;display:block;width:40px;height:40px;opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity .35s,transform .35s,visibility .35s}
+#hd.on .mk{opacity:1;visibility:visible;transform:none}
+.mk svg{display:block;width:100%;height:100%}
+.word{justify-self:center;font:500 38px/40px "Barlow Condensed",sans-serif;letter-spacing:.08em;padding-left:.08em;text-decoration:none;white-space:nowrap;transition:opacity .35s,transform .35s,visibility .35s}
+#hd.on .word{opacity:0;visibility:hidden;transform:translateY(-6px)}
+.tools{justify-self:end;display:flex;align-items:center;gap:clamp(12px,1.6vw,24px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--blue);color:#fff;text-decoration:none;font-size:11px}
+.btn:hover{background:#1a44cf}
+.short{display:none}
+.sep{width:1px;height:40px;background:var(--line)}
+.sw{position:relative;width:56px;height:30px;border-radius:99px;border:1px solid var(--line);flex:none}
+.sw::after{content:"";position:absolute;inset:-8px}
+.sw svg{position:absolute;top:7px;width:14px;height:14px;opacity:.75}
+.moon{left:8px}
+.sun{right:8px}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform .3s}
+.sw[aria-checked=true] i{transform:translateX(26px)}
+.menu{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+.burger{width:26px;height:1.5px;background:currentColor;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor}
+.x{position:relative;width:22px;height:22px}
+.x::before,.x::after{content:"";position:absolute;left:0;top:10px;width:22px;height:1.5px;background:currentColor;transform:rotate(45deg)}
+.x::after{transform:rotate(-45deg)}
+/* headline + hero */
+.head{padding-top:clamp(116px,13vw,190px)}
+.meta{align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.meta .pill{justify-self:start}
+h1{font:400 clamp(44px,6.8vw,112px)/.98 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.004em;margin:18px 0 clamp(24px,3vw,44px);max-width:13.5em;text-wrap:balance}
+.hero{margin:0}
+.hero .pic{aspect-ratio:2/1}
+.hero figcaption{margin-top:10px;font-size:11px;color:var(--dim)}
+.intro{padding-block:clamp(40px,5vw,76px)}
+.place{margin:0;font-size:clamp(20px,2vw,28px);line-height:1.36}
+.lead{grid-column:2/4;margin:0;font-size:clamp(21px,2vw,28px);line-height:1.36;max-width:32em}
+/* gallery */
+.galbar{border-bottom:1px solid var(--line);padding-bottom:12px}
+.thumbs{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.thumbs button{display:block;width:100%;aspect-ratio:3/2;overflow:hidden}
+.thumbs .pic{height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.thumbs button:hover .pic{transform:scale(1.04)}
+.count{text-align:center;color:var(--dim);margin:28px 0 0}
+/* body */
+.body{padding-top:clamp(64px,7vw,120px)}
+.rail{align-self:start;position:sticky;top:96px}
+.acts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.acts li{border-bottom:1px solid var(--line)}
+.acts button{display:flex;gap:12px;align-items:center;width:100%;min-height:46px}
+.acts svg{width:16px;height:16px;flex:none}
+#sources{margin:36px 0 10px;font-size:12px}
+.src{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--dim)}
+.src li:target{color:var(--ink)}
+.src i{font-style:normal;color:var(--ink);margin-right:6px}
+article{font-size:clamp(17px,1.35vw,20px);line-height:1.52}
+article>p{margin:0 0 1.15em;max-width:36em}
+.lead2{font:400 clamp(21px,1.9vw,28px)/1.36 Barlow,sans-serif;margin:0 0 1.5em;max-width:28em}
+sup a{text-decoration:none;color:var(--dim);font-size:.62em;padding-left:2px}
+sup a:hover{color:var(--ink)}
+.quote{margin:2.6em 0;background:var(--blue);color:#fff;padding:clamp(24px,3vw,48px);max-width:36em}
+.quote blockquote{margin:0}
+.quote p{margin:0 0 1.5em;font-size:clamp(19px,1.5vw,23px);line-height:1.45}
+.quote figcaption{line-height:1.7}
+.contact{margin-top:3em;font-size:15px}
+.contact h3{font:500 15px/1.4 Barlow,sans-serif;margin:0 0 4px}
+.contact p{margin:0;color:var(--dim)}
+/* read more */
+.more{padding-block:clamp(88px,10vw,160px)}
+.morehd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:28px}
+.more h2,.sub h2{font:400 clamp(36px,3.6vw,56px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px var(--g)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.card .pic{aspect-ratio:4/3}
+.card h3{font:400 clamp(17px,1.4vw,21px)/1.3 Barlow,sans-serif;margin:10px 0 0}
+.card .mono{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0}
+/* subscribe */
+.sub{background:var(--blue);color:#fff;padding-block:clamp(64px,8vw,120px)}
+.sub h2{font-size:clamp(40px,4.6vw,76px);line-height:.98}
+.sub form{grid-column:2/3;align-self:end}
+.row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #fff;margin-top:8px}
+.row:focus-within{box-shadow:0 1px 0 #fff}
+.row input{flex:1;background:transparent;border:0;color:#fff;font:400 clamp(18px,1.6vw,24px)/1.2 Barlow,sans-serif;padding:14px 0;outline:none}
+.row input::placeholder{color:rgba(255,255,255,.5)}
+.row button{background:#fff;color:var(--blue);min-height:44px;padding:0 20px;margin-bottom:6px;flex:none}
+.row button:hover{background:#dfe6ff}
+.st{min-height:1.5em;margin:12px 0 0}
+.sub .note{font-size:15px;margin:8px 0 0;opacity:.85}
+/* footer */
+footer{padding-block:clamp(56px,7vw,96px) 40px}
+footer .cols{row-gap:40px}
+.fmark{width:76px;height:76px;display:block}
+.fbrand p{max-width:24em;font-size:15px;color:var(--dim);margin:20px 0 0}
+.fnav{list-style:none;margin:0;padding:0;font:400 30px/1.25 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.fnav a,.big a{text-decoration:none;transition:opacity .25s}
+.fnav:hover a,.big:hover a{opacity:.22}
+.fnav a:hover,.big a:hover{opacity:1}
+.copy{grid-column:1/-1;margin:0;padding-top:20px;border-top:1px solid var(--line);color:var(--dim)}
+/* menu overlay + lightbox */
+.nav{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto}
+.navtop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:72px}
+.navtop .word{grid-column:2}
+.navtop .menu{justify-self:end}
+.big{list-style:none;padding:0;margin:clamp(40px,10vh,110px) 0 40px;font:400 clamp(52px,8.5vw,128px)/1.02 "Barlow Condensed",sans-serif;text-transform:uppercase}
+#lb{border:0;padding:0;margin:0;background:#000;width:100%;height:100%;max-width:100%;max-height:100%}
+#lb::backdrop{background:rgba(0,0,0,.95)}
+.lbin{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:var(--g);color:#fff}
+#lbpic{background:none;min-height:0}
+.lbbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.lbbar p{margin:0;max-width:60ch}
+.lbbtns{display:flex;gap:8px}
+.lbbtns button{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4)}
+.lbbtns button:hover{border-color:#fff}
+@media(max-width:900px){
+.cols{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.lead{grid-column:2/-1}
+.long,.menu .lbl{display:none}
+.short{display:inline}
+.thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cards{grid-template-columns:minmax(0,1fr)}
+.card{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.sub form{grid-column:2/-1}
+}
+@media(max-width:600px){
+.cols{grid-template-columns:minmax(0,1fr)}
+.meta{display:flex;gap:16px}
+.lead{grid-column:auto;margin-top:14px}
+.hero .pic{aspect-ratio:4/3}
+.rail{position:static;order:2;margin-top:48px}
+#hd .btn,.sep{display:none}
+.sub form{grid-column:auto;margin-top:28px}
+.lbbar{flex-direction:column;align-items:stretch}
+}
+@media print{#hd,.gal,.rail,.more,.sub,.nav,footer,.hero figcaption{display:none!important}body{background:#fff;color:#000}.head{padding-top:0}.cols{display:block}.quote{background:none;color:#000;border-left:3px solid #000}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kmark" viewBox="0 0 48 48"><path d="M4 4H20V9H16V39H20V44H4V39H8V9H4ZM30 4H46V9H43L30 24 43 39H46V44H30V39H33L20 24 33 9H30Z" fill="currentColor"/></symbol></svg>
+
+<header id="hd"><div class="wrap bar">
+  <a class="mk" href="#top" aria-label="KOR, back to top"><svg aria-hidden="true"><use href="#kmark"/></svg></a>
+  <a class="word" href="#top" aria-label="KOR, back to top">KOR</a>
+  <nav class="tools" aria-label="Site">
+    <a class="btn mono" href="#subscribe"><span class="long">Subscribe to newsletter</span><span class="short">Subscribe</span></a>
+    <span class="sep"></span>
+    <button class="sw" id="theme" role="switch" aria-checked="false" aria-label="Light mode">
+      <svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 10.6A5.2 5.2 0 0 1 5.4 4a5.4 5.4 0 1 0 6.6 6.6z" fill="currentColor"/></svg>
+      <svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.3"/></svg>
+      <i></i>
+    </button>
+    <span class="sep"></span>
+    <button class="menu mono" id="open" aria-expanded="false" aria-controls="nav"><span class="burger"></span><span class="lbl">Menu</span></button>
+  </nav>
+</div></header>
+
+<main id="top">
+  <section class="wrap head">
+    <div class="cols meta"><span class="mono pill">Letter No. 1</span><time class="mono" datetime="2026-12-11">12/11/2026</time></div>
+    <h1>“I’m trying to think, don’t confuse me with facts”</h1>
+    <figure class="hero"><div class="pic" data-scene="stoa"></div><figcaption class="mono">The painted porch at first light. Illustration for KOR.</figcaption></figure>
+  </section>
+
+  <section class="wrap cols intro">
+    <p class="place">On thinking</p>
+    <p class="lead">The line sounds ancient, and online it is often credited to Plato, but no ancient text contains it. It is a modern joke, and like most good jokes it is about us: the quiet wish to keep a conclusion we have already reached, safe from anything that might spoil it.</p>
+  </section>
+
+  <section class="wrap gal" aria-label="Images">
+    <div class="galbar"><button class="btn mono" id="galt" aria-expanded="true" aria-controls="thumbs">Images [3]</button></div>
+    <div id="thumbs">
+      <ul class="thumbs">
+        <li><button aria-label="Open image 1, the painted porch at first light"><div class="pic" data-scene="stoa"></div></button></li>
+        <li><button aria-label="Open image 2, a Doric capital against the sky"><div class="pic" data-scene="cap"></div></button></li>
+        <li><button aria-label="Open image 3, an Athenian drinking cup"><div class="pic" data-scene="cup"></div></button></li>
+      </ul>
+      <p class="mono count">3 of 3 images are displayed</p>
+    </div>
+  </section>
+
+  <section class="wrap cols body">
+    <aside class="rail">
+      <ul class="acts">
+        <li><button class="mono" id="share"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 10V1M4.5 4.5 8 1l3.5 3.5M3 8v7h10V8"/></svg><span>Share letter</span></button></li>
+        <li><button class="mono" id="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="9" height="10"/><path d="M2 11V1h8"/></svg><span>Copy text</span></button></li>
+        <li id="pdfli"><button class="mono" id="pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 1v9M4.5 6.5 8 10l3.5-3.5M2 14h12"/></svg><span>Download PDF</span></button></li>
+      </ul>
+      <h2 class="mono" id="sources">Sources</h2>
+      <ol class="mono src">
+        <li id="s1"><i>1</i>Plato, Apology, translated by Benjamin Jowett</li>
+        <li id="s2"><i>2</i>Epictetus, Discourses 2.17, translated by George Long</li>
+        <li id="s3"><i>3</i>Marcus Aurelius, Meditations 6.21, translated by George Long</li>
+      </ol>
+    </aside>
+
+    <article id="art">
+      <h2 class="lead2">Socrates spent his life doing the opposite. When the oracle at Delphi declared that no one was wiser than he was, he set out to prove it wrong, questioning the politicians, poets and craftsmen of Athens who were sure of what they knew.<sup><a href="#s1">1</a></sup></h2>
+      <p>What he found, as Plato tells it in the speech Socrates gave at his trial, was that a reputation for wisdom and the habit of examining one’s own opinions rarely lived in the same person. The people most certain of their views were the least willing to put them to a question. Socrates claimed only one advantage over them, and a small one: he did not think he knew what he did not know.</p>
+      <p>The joke in our title describes the state those people were in. Thinking, there, means guarding a conclusion, and facts are interruptions. Most of us live in that state more often than we admit: in arguments we have already won in our heads, in plans we no longer want to test, in opinions about people we have stopped really looking at.</p>
+      <p>The Stoics treated the cure as a daily discipline. Epictetus told his students that the first business of philosophy is to throw off the conceit of already knowing, because no one can begin to learn what he thinks he already knows.<sup><a href="#s2">2</a></sup> Marcus Aurelius, who had more power than anyone alive to ignore an inconvenient fact, wrote this rule to himself: “If any man is able to convince me and show me that I do not think or act right, I will gladly change; for I seek the truth by which no man was ever injured.”<sup><a href="#s3">3</a></sup></p>
+      <p>Socrates paid for his questions with his life. At his trial he told the jury that “the unexamined life is not worth living,”<sup><a href="#s1">1</a></sup> and he meant the examination to start with his own beliefs. That is the practice KOR begins with in this first letter and returns to in every one after it: before defending a thought, look at it.</p>
+      <figure class="quote">
+        <blockquote><p>“Although I do not suppose that either of us knows anything really beautiful and good, I am better off than he is—for he knows nothing, and thinks that he knows; I neither know nor think that I know.”</p></blockquote>
+        <figcaption class="mono">Socrates, in Plato’s Apology<br>Translated by Benjamin Jowett</figcaption>
+      </figure>
+      <div class="contact"><h3>Write back</h3><p>Reply to any letter from KOR to reach the editor.</p></div>
+    </article>
+  </section>
+
+  <section class="wrap more" id="next">
+    <div class="morehd"><h2>Coming next</h2><p class="mono dim">Working titles</p></div>
+    <div class="cards">
+      <article class="card"><div class="pic" data-scene="sea"></div><div><p class="mono"><span class="pill">Letter No. 2</span></p><h3>The painted porch: how a shipwreck founded a philosophy</h3></div></article>
+      <article class="card"><div class="pic" data-scene="glass"></div><div><p class="mono"><span class="pill">Letter No. 3</span></p><h3>Seneca’s ledger: counting the hours we give away</h3></div></article>
+      <article class="card"><div class="pic" data-scene="hills"></div><div><p class="mono"><span class="pill">Letter No. 4</span></p><h3>Marcus Aurelius and the art of the difficult morning</h3></div></article>
+    </div>
+  </section>
+</main>
+
+<section class="sub" id="subscribe"><div class="wrap cols">
+  <h2>Receive the next letter</h2>
+  <form id="sf" novalidate>
+    <label class="mono" for="em">Email address</label>
+    <div class="row"><input id="em" name="email" type="email" autocomplete="email" placeholder="name@domain.com" required><button class="mono" type="submit">Subscribe</button></div>
+    <p class="mono st" id="st" role="status"></p>
+    <p class="note">One idea from the ancient schools in each letter, with its sources.</p>
+  </form>
+</div></section>
+
+<footer id="about"><div class="wrap cols">
+  <div class="fbrand"><svg class="fmark" aria-hidden="true"><use href="#kmark"/></svg><p>KOR publishes letters on philosophy as a daily practice, drawn from the Stoics and the schools around them.</p></div>
+  <ul class="fnav"><li><a href="#top">Letters</a></li><li><a href="#next">Coming next</a></li><li><a href="#sources">Sources</a></li><li><a href="#subscribe">Subscribe</a></li></ul>
+  <p class="mono copy">© 2026 KOR</p>
+</div></footer>
+
+<div class="nav" id="nav" hidden><div class="wrap">
+  <div class="navtop"><span class="word">KOR</span><button class="mono menu" id="close"><span class="x"></span>Close</button></div>
+  <ul class="big"><li><a href="#top">Letters</a></li><li><a href="#next">Coming next</a></li><li><a href="#about">About</a></li><li><a href="#subscribe">Subscribe</a></li></ul>
+  <p class="mono dim"><a href="#sources">Sources and translations</a></p>
+</div></div>
+
+<dialog id="lb" aria-label="Image viewer"><div class="lbin">
+  <div class="pic" id="lbpic"></div>
+  <div class="lbbar"><p class="mono" id="lbcap"></p><div class="lbbtns"><button class="mono" id="prev">Prev</button><button class="mono" id="next">Next</button><button class="mono" id="lbx">Close</button></div></div>
+</div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+const f1=n=>n.toFixed(1);
+const svg=(p,W,H,label,body,fit)=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${fit||'xMidYMid slice'}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><defs><filter id="${p}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.18"/></filter><radialGradient id="${p}v" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".6"/></radialGradient><clipPath id="${p}cl"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${p}cl)">${body}</g><rect width="${W}" height="${H}" fill="url(#${p}v)"/><rect width="${W}" height="${H}" filter="url(#${p}n)" opacity=".5"/></svg>`;
+const lg=(id,y1,y2,stops,x)=>`<linearGradient id="${id}" ${x?'x2="1" y2="0"':`x1="0" y1="${y1}" x2="0" y2="${y2}" gradientUnits="userSpaceOnUse"`}>${stops.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a!=null?` stop-opacity="${a}"`:''}/>`).join('')}</linearGradient>`;
+const glow=(id,cx,cy,r)=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffdf6"/><stop offset=".11" stop-color="#e9edf7" stop-opacity=".7"/><stop offset=".5" stop-color="#9fb1e0" stop-opacity=".15"/><stop offset="1" stop-color="#9fb1e0" stop-opacity="0"/></radialGradient>`;
+const streaks=(r,n,W,y0,y1)=>{let d='';for(let i=0;i<n;i++){const w=140+r()*380,x=r()*W-w/2,y=y0+r()*(y1-y0);d+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(2+r()*4)}" rx="3" fill="#c9d1ea" opacity="${(.1+r()*.25).toFixed(2)}"/>`}return d};
+const glints=(r,n,sx,hy,yb)=>{let d='';for(let i=0;i<n;i++){const y=hy+3+r()*(yb-hy-6),sp=30+(y-hy)*4,x=sx+(r()+r()-1)*sp,w=4+r()*(8+(y-hy)*.4);d+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="1.4" fill="#fff" opacity="${(.2+r()*.5).toFixed(2)}"/>`}return d};
+const SC={};
+
+SC.stoa=(p,fit)=>{const W=1600,H=800,hy=560,fl=650,sx=800,top=164,tw=76,bw=92,r=rnd(11),k=(H-hy)/(fl-hy);
+  let d=`<defs>${lg(p+'s',132,hy,[[0,'#040714'],[.42,'#0d2265'],[.78,'#5f77bd'],[1,'#dfe3ef']])}${glow(p+'g',sx,hy,440)}${lg(p+'w',hy,fl,[[0,'#56689c'],[1,'#0b1230']])}<radialGradient id="${p}f" cx="${sx}" cy="${fl}" r="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b9c2dc"/><stop offset=".35" stop-color="#5b6385"/><stop offset="1" stop-color="#14161f"/></radialGradient>${lg(p+'c',0,0,[[0,'#090a10'],[.5,'#181a26'],[1,'#090a10']],1)}${lg(p+'r',top,fl,[[0,'#8ea2d6',.1],[.8,'#eef1f8',.85],[1,'#eef1f8',.4]])}${lg(p+'b',fl,fl-130,[[0,'#6c7699',.45],[1,'#6c7699',0]])}</defs>`;
+  d+=`<rect width="${W}" height="${hy}" fill="url(#${p}s)"/>${streaks(r,10,W,380,530)}<circle cx="${sx}" cy="${hy}" r="28" fill="#fffdf6"/>`;
+  d+=`<path d="M0 ${hy}V546C80 540 180 548 260 ${hy}Z" fill="#2f3b64"/><path d="M1010 ${hy}C1060 548 1110 538 1170 541S1290 552 1380 ${hy}Z" fill="#41507f"/>`;
+  d+=`<rect y="${hy}" width="${W}" height="${fl-hy}" fill="url(#${p}w)"/><rect width="${W}" height="${fl}" fill="url(#${p}g)"/>${glints(r,46,sx,hy,fl)}`;
+  d+=`<g fill="#1b2445"><path d="M1046 557h40l-6 4h-28z"/><path d="M1067.5 532l14 21h-14z"/></g><path d="M1066 557V530" stroke="#1b2445" stroke-width="1.6"/>`;
+  d+=`<rect y="${fl}" width="${W}" height="${H-fl}" fill="url(#${p}f)"/>`;
+  for(let j=1;j<7;j++){const y=fl+(H-fl)*Math.pow(j/7,1.5);d+=`<rect y="${f1(y)}" width="${W}" height="1" fill="#000" opacity=".25"/>`}
+  const cx=[133,400,667,933,1200,1467];
+  for(const c of cx){const L=c-bw/2,R=c+bw/2;d+=`<path d="M${L} ${fl}L${R} ${fl}L${f1(sx+(R-sx)*k)} ${H}L${f1(sx+(L-sx)*k)} ${H}Z" fill="#06070b" opacity=".88"/>`}
+  d+=`<rect y="${fl}" width="${W}" height="2" fill="#dfe5f5" opacity=".3"/>`;
+  for(const c of cx){const L=c-bw/2,R=c+bw/2,l=c-tw/2,rr=c+tw/2,sh=`M${L} ${fl}L${l} ${top}H${rr}L${R} ${fl}Z`;
+    d+=`<path d="${sh}" fill="url(#${p}c)"/>`;
+    for(let t=1;t<8;t++)d+=`<path d="M${f1(L+bw*t/8)} ${fl}L${f1(l+tw*t/8)} ${top}" stroke="#20232f" stroke-width="1.4"/>`;
+    d+=`<path d="${sh}" fill="url(#${p}b)"/><path d="${c<sx?`M${rr} ${top}L${R} ${fl}`:`M${l} ${top}L${L} ${fl}`}" stroke="url(#${p}r)" stroke-width="2.5" opacity="${(1-Math.abs(c-sx)/900).toFixed(2)}"/>`;
+    d+=`<path d="M${l} ${top}L${l-16} 146H${rr+16}L${rr} ${top}Z" fill="#0c0d14"/><rect x="${l-20}" y="132" width="${tw+40}" height="14" fill="#08090d"/>`}
+  d+=`<rect width="${W}" height="40" fill="#040508"/><rect y="36" width="${W}" height="4" fill="#151826"/><rect y="40" width="${W}" height="56" fill="#07080c"/>`;
+  for(let t=0;t<13;t++){const x=-.33+t*133.33;d+=`<rect x="${f1(x-22)}" y="44" width="44" height="52" fill="#0f111a"/><path d="M${f1(x-7)} 48V96M${f1(x+7)} 48V96" stroke="#050609" stroke-width="4"/>`}
+  d+=`<rect y="96" width="${W}" height="36" fill="#0a0b10"/><rect y="130.5" width="${W}" height="1.5" fill="#b7c3e6" opacity=".22"/>`;
+  return svg(p,W,H,'A Greek colonnade at dawn, the sun rising over the sea between its columns',d,fit)};
+
+SC.sea=(p,fit)=>{const W=1200,H=800,hy=470,sx=330,r=rnd(5);
+  let d=`<defs>${lg(p+'s',0,hy,[[0,'#03050e'],[.5,'#132a72'],[.86,'#7d91c8'],[1,'#e3e7f1']])}${lg(p+'w',hy,H,[[0,'#4d5f93'],[.3,'#18234a'],[1,'#03050c']])}${glow(p+'g',sx,hy,540)}</defs>`;
+  d+=`<rect width="${W}" height="${hy}" fill="url(#${p}s)"/>${streaks(r,8,W,300,450)}<circle cx="${sx}" cy="${hy}" r="34" fill="#fffdf6"/><rect y="${hy}" width="${W}" height="${H-hy}" fill="url(#${p}w)"/><rect width="${W}" height="${H}" fill="url(#${p}g)"/>`;
+  for(let i=0;i<26;i++){const t=i/25,y=hy+6+Math.pow(t,1.7)*(H-hy),a=2+t*24,len=60+t*260;let path=`M-40 ${f1(y)}`;for(let x=-40;x<W+len;x+=len)path+=` q${f1(len/4)} ${f1(-a)} ${f1(len/2)} 0 t${f1(len/2)} 0`;
+    const lit=i%3===0;d+=`<path d="${path}" fill="none" stroke="${lit?'#c9d3ee':'#020409'}" stroke-opacity="${(lit?.32-t*.26:.3+t*.4).toFixed(2)}" stroke-width="${f1(1+t*5)}"/>`}
+  d+=glints(r,40,sx,hy,640);
+  d+=`<g transform="translate(790 548) rotate(-8)" fill="#070a16"><path d="M-140-4L150-10C140 20 120 34 60 38H-90C-120 30-135 14-140-4Z"/><path d="M-4-140L-70-60-30-52-46-30-2-26Z" fill="#1d2748"/><g stroke="#070a16" fill="none"><path d="M0-6L-6-150" stroke-width="7"/><path d="M-6-150L46-176" stroke-width="6"/><path d="M-6-150L-138-4M-6-150L148-10" stroke-width="1.5"/></g></g>`;
+  d+=`<path d="M560 604C620 574 680 572 740 584S860 592 920 578 1010 574 1040 604Z" fill="#04060d"/><g fill="none" stroke="#0a0f22" stroke-width="2.2"><path d="M520 300q8-7 16 0q8-7 16 0"/><path d="M574 332q5-5 11 0q5-5 11 0"/></g>`;
+  return svg(p,W,H,'A small merchant ship with a broken mast, wrecked at dawn off Piraeus',d,fit)};
+
+SC.cap=(p,fit)=>{const W=1200,H=800,st=[[0,'#f3eee2'],[.3,'#d9d2c2'],[.65,'#9a948a'],[1,'#47464e']];
+  let d=`<defs>${lg(p+'s',0,H,[[0,'#081a5c'],[1,'#3459cf']])}${lg(p+'t',0,0,st,1)}${lg(p+'a',0,230,[[0,'#d5cebf'],[1,'#ece6d8']])}${lg(p+'h',360,430,[[0,'#000',.42],[1,'#000',0]])}</defs>`;
+  d+=`<rect width="${W}" height="${H}" fill="url(#${p}s)"/><g fill="#c8d3f5" opacity=".1"><ellipse cx="200" cy="560" rx="260" ry="26"/><ellipse cx="300" cy="640" rx="200" ry="16"/><ellipse cx="1100" cy="560" rx="180" ry="18"/></g>`;
+  d+=`<g fill="#7489cc" opacity=".55"><path d="M80 800 92 380H168L180 800Z"/><path d="M84 380 70 360H190L176 380Z"/><rect x="62" y="346" width="136" height="14"/><rect y="290" width="330" height="56"/></g>`;
+  d+=`<rect x="420" width="${W-420}" height="230" fill="url(#${p}a)"/><rect x="420" y="36" width="${W-420}" height="6" fill="#a59d8e"/><rect x="420" y="230" width="${W-420}" height="20" fill="#5f5b5b"/>`;
+  d+=`<rect x="560" y="250" width="440" height="30" fill="url(#${p}t)"/><rect x="560" y="276" width="440" height="4" fill="#000" opacity=".25"/><path d="M585 280H975C960 330 930 352 905 360H635C610 352 580 330 585 280Z" fill="url(#${p}t)"/>`;
+  const sh='M640 360H900L930 800H610Z';d+=`<path d="${sh}" fill="url(#${p}t)"/>`;
+  for(let k=1;k<10;k++){const xt=640+26*k,xb=610+32*k;d+=`<path d="M${xt} 360L${xb} 800" stroke="#000" stroke-opacity="${(.1+k*.018).toFixed(3)}" stroke-width="3"/><path d="M${xt+4} 360L${xb+5} 800" stroke="#fff" stroke-opacity="${(.3-k*.03).toFixed(2)}" stroke-width="1.2"/>`}
+  d+=`<path d="M640 360H900L904 430H636Z" fill="url(#${p}h)"/><path d="M640 366H900M639 373H901M638 380H902" stroke="#5a564f" stroke-width="2" opacity=".6"/>`;
+  return svg(p,W,H,'A Doric column capital seen from below against a deep blue sky',d,fit)};
+
+SC.glass=(p,fit)=>{const W=900,H=600;
+  let d=`<defs><radialGradient id="${p}b" cx="450" cy="270" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#17349a"/><stop offset=".5" stop-color="#08112f"/><stop offset="1" stop-color="#02030a"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#${p}b)"/>`;
+  d+=`<rect y="500" width="${W}" height="100" fill="#03040a"/><ellipse cx="450" cy="506" rx="180" ry="14" fill="#000" opacity=".7"/>`;
+  d+=`<path d="M372 112C372 222 440 262 446 300 440 338 372 378 372 488H528C528 378 460 338 454 300 460 262 528 222 528 112Z" fill="#cfd8f5" fill-opacity=".07" stroke="#c7d1f0" stroke-opacity=".55" stroke-width="2"/>`;
+  d+=`<g fill="#d8cfb8"><path d="M386 205H514C500 245 462 280 452 298H448C438 280 400 245 386 205Z"/><path d="M378 488C410 470 432 452 450 440 468 452 490 470 522 488Z"/></g><path d="M450 298V470" stroke="#d8cfb8" stroke-width="1.6"/>`;
+  d+=`<g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"><path d="M386 130C386 200 410 236 430 262"/><path d="M430 340C410 364 388 400 388 470"/></g>`;
+  d+=`<g fill="#0b0d16"><rect x="330" y="92" width="240" height="20" rx="3"/><rect x="330" y="488" width="240" height="20" rx="3"/><rect x="342" y="112" width="8" height="376"/><rect x="550" y="112" width="8" height="376"/></g><path d="M330 92.5H570M350 112V488M558 112V488" stroke="#8ea2d6" stroke-opacity=".3"/>`;
+  return svg(p,W,H,'An hourglass, its sand half run through',d,fit)};
+
+SC.hills=(p,fit)=>{const W=900,H=600,hy=330,r=rnd(23),cs=['#8f9fcb','#5b6ea8','#2e3f78','#121b3c','#04060d'];
+  let d=`<defs>${lg(p+'s',0,hy+40,[[0,'#050a1e'],[.5,'#1b3482'],[.85,'#9aaad6'],[1,'#eef0f6']])}${glow(p+'g',560,hy,420)}</defs><rect width="${W}" height="${H}" fill="url(#${p}s)"/>${streaks(r,6,W,200,300)}<circle cx="560" cy="${hy}" r="36" fill="#fffdf6"/><rect width="${W}" height="${H}" fill="url(#${p}g)"/>`;
+  let ny=0;
+  cs.forEach((c,i)=>{const b=300+i*62,A=16+i*14,a1=r()*6,a2=r()*6,q1=.004+r()*.004,q2=.011+r()*.006,y=x=>b+A*(Math.sin(x*q1+a1)*.65+Math.sin(x*q2+a2)*.35);
+    let path=`M-20 ${H}`;for(let x=-20;x<=W+20;x+=20)path+=`L${x} ${f1(y(x))}`;d+=`<path d="${path}L${W+20} ${H}Z" fill="${c}"/>`;
+    if(i<4)d+=`<rect y="${f1(b+A)}" width="${W}" height="30" fill="#dfe5f5" opacity="${(.14-i*.03).toFixed(2)}"/>`;if(i===4)ny=y(230)});
+  d+=`<g fill="#04060d"><ellipse cx="230" cy="${f1(ny-58)}" rx="13" ry="62"/><ellipse cx="262" cy="${f1(ny-36)}" rx="9" ry="40"/></g>`;
+  return svg(p,W,H,'Layered hills at sunrise with two cypress trees',d,fit)};
+
+SC.cup=(p,fit)=>{const W=900,H=600,bowl='M230 250H670C655 300 560 328 480 334H420C340 328 245 300 230 250Z';
+  let d=`<defs>${lg(p+'s',0,H,[[0,'#1238b4'],[1,'#0a1f6b']])}<clipPath id="${p}k"><path d="${bowl}"/></clipPath></defs><rect width="${W}" height="${H}" fill="url(#${p}s)"/><rect y="452" width="${W}" height="148" fill="#081a58"/><ellipse cx="450" cy="454" rx="170" ry="10" fill="#050f38"/>`;
+  d+=`<g fill="#05060a"><path d="${bowl}"/><path d="M432 330V410C392 414 352 426 336 448H564C548 426 508 414 468 410V330Z"/></g><g fill="none" stroke="#05060a" stroke-width="12" stroke-linecap="round"><path d="M250 270C188 262 172 302 222 296"/><path d="M650 270C712 262 728 302 678 296"/></g>`;
+  let m='';for(let x=236;x<668;x+=14)m+=`M${x} 272V284`;
+  d+=`<g clip-path="url(#${p}k)" stroke="#2b56e0" stroke-width="1.6"><path d="M220 268H680M220 288H680"/><path d="${m}" stroke-width="2.4"/></g><ellipse cx="450" cy="250" rx="220" ry="12" fill="#0b0d14" stroke="#7d93dc" stroke-opacity=".5" stroke-width="1.5"/>`;
+  return svg(p,W,H,'A black Greek drinking cup, a kylix, against a blue ground',d,fit)};
+
+let uid=0;
+const paint=(el,fit)=>{const f=SC[el.dataset.scene];if(f)el.innerHTML=f('p'+(uid++),fit)};
+$$('[data-scene]').forEach(el=>paint(el));
+
+const hd=$('#hd'),onScroll=()=>hd.classList.toggle('on',scrollY>60);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const root=document.documentElement,tg=$('#theme');
+const setTheme=l=>{root.classList.toggle('light',l);tg.setAttribute('aria-checked',String(l));try{localStorage.setItem('kor-theme',l?'light':'dark')}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('kor-theme')}catch(e){}
+setTheme(saved==='light');
+tg.addEventListener('click',()=>setTheme(!root.classList.contains('light')));
+
+const nav=$('#nav'),ob=$('#open');
+const menu=o=>{nav.hidden=!o;ob.setAttribute('aria-expanded',String(o));document.body.style.overflow=o?'hidden':'';(o?$('#close'):ob).focus({preventScroll:true})};
+ob.addEventListener('click',()=>menu(true));
+$('#close').addEventListener('click',()=>menu(false));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden)menu(false)});
+
+const G=[['stoa','The painted porch at first light. Illustration for KOR.'],['cap','The Doric order of the Athenian colonnades.'],['cup','A kylix, the drinking cup of classical Athens.']];
+const th=$('#thumbs'),gt=$('#galt'),lb=$('#lb'),lp=$('#lbpic');let gi=0;
+gt.addEventListener('click',()=>{const o=th.hidden;th.hidden=!o;gt.setAttribute('aria-expanded',String(o))});
+const show=i=>{gi=(i+G.length)%G.length;lp.dataset.scene=G[gi][0];paint(lp,'xMidYMid meet');$('#lbcap').textContent=`${gi+1} of ${G.length}. ${G[gi][1]}`};
+$$('.thumbs button').forEach((b,i)=>b.addEventListener('click',()=>{show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}));
+$('#prev').addEventListener('click',()=>show(gi-1));
+$('#next').addEventListener('click',()=>show(gi+1));
+$('#lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(gi-1);if(e.key==='ArrowRight')show(gi+1)});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+const framed=(()=>{try{return self!==top}catch(e){return true}})();
+if(framed)$('#pdfli').hidden=true;
+const flash=(b,t)=>{const s=b.querySelector('span');s.dataset.t=s.dataset.t||s.textContent;s.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>{s.textContent=s.dataset.t},1800)};
+const copy=async(t,b,ok)=>{try{await navigator.clipboard.writeText(t);flash(b,ok)}catch(e){flash(b,'Copy blocked')}};
+const clean=e=>{const c=e.cloneNode(true);c.querySelectorAll('sup').forEach(s=>s.remove());return c.textContent.trim()};
+const letter=()=>[$('h1'),$('.lead'),...$$('#art .lead2,#art>p,#art blockquote p,#art .quote figcaption')].map(clean).join('\n\n');
+$('#copy').addEventListener('click',e=>copy(letter(),e.currentTarget,'Copied'));
+$('#share').addEventListener('click',async e=>{const b=e.currentTarget,title=clean($('h1'));
+  if(!framed&&navigator.share){try{await navigator.share({title,url:location.href});return}catch(x){if(x.name==='AbortError')return}}
+  copy(framed?`${title}\n\n${clean($('.lead'))}`:location.href,b,framed?'Excerpt copied':'Link copied')});
+$('#pdf').addEventListener('click',()=>print());
+
+/* Paste your newsletter provider's form endpoint here (Buttondown, Mailchimp, Beehiiv...). Empty = sign-ups not live yet. */
+const ENDPOINT='';
+const sf=$('#sf'),st=$('#st'),em=$('#em');
+$$('a[href="#subscribe"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>em.focus({preventScroll:true}),600)));
+sf.addEventListener('submit',async e=>{e.preventDefault();const v=em.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){st.textContent='Enter a full email address.';em.focus();return}
+  if(!ENDPOINT){st.textContent='Sign-ups open soon. Your address was not sent.';return}
+  st.textContent='Sending…';
+  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new FormData(sf)});st.textContent='Thank you. The next letter will find you.';sf.reset()}catch(x){st.textContent='That did not go through. Please try again.'}});
+}
+</script>
+</body>
+</html>
