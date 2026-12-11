@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>KOR newsletter</title>
-<meta name="claude:search" content="The first letter of KOR, a philosophy newsletter, laid out like a luxury marque's press release: a centred wordmark that gives way on scroll to a heavy geometric K monogram, a huge condensed uppercase headline, a full-width illustration of a Greek colonnade at dawn, a reading layout with a share and sources rail, a blue quotation block, coming letters and a subscribe band. Readers read the letter, open the image gallery, copy the text and sign up. Black, white and Egyptian blue. Also: editorial article page, newsroom template, essay on Socrates and open-mindedness.">
+<meta name="claude:search" content="The first letter of KOR, a philosophy newsletter, laid out like a luxury marque's press release: a centred wordmark that gives way on scroll to a heavy geometric K monogram, a huge condensed uppercase headline, a full-width image of a bust in black stone, set like a museum photograph, a reading layout with a share and sources rail, a blue quotation block, coming letters and a subscribe band. Readers read the letter, open the image gallery, copy the text and sign up. Black, white and Egyptian blue. Also: editorial article page, newsroom template, essay on Socrates and open-mindedness.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23000'/%3E%3Cpath fill='%23fff' d='M6.2 5H14.2V20H18.2L31.2 5H41.8L25.3 24 41.8 43H31.2L18.2 28H14.2V43H6.2Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <style>
 /* VOICE   hushed occasion: a letter from a philosophy newsletter, set like a marque's newsroom
    IDEA    the press release of a luxury house, rewritten as a dispatch from the Stoa
-   PICTURE illustrated colonnade at first light, the sun rising over the sea between its columns
+   PICTURE a bust in black stone on grey (img/hero.webp, 2000 x 989), full width
    COLOUR  black ground, white ink, Egyptian blue (the ancient world's pigment) as the one accent
    TYPE    Barlow Condensed display, Barlow text, DM Mono labels
    LAYOUT  full-width headline and hero; rail | text | margin below; 2 columns at 720px, stacked under 600px */
@@ -30,7 +30,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .wrap{max-width:1760px;margin:0 auto;padding-inline:max(var(--g),env(safe-area-inset-left,0px))}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,.75fr);column-gap:var(--g)}
 .pic{background:#05070d;overflow:hidden}
-.pic svg{display:block;width:100%;height:100%}
+.pic svg,.pic img{display:block;width:100%;height:100%}
+.pic img{object-fit:cover}
+#lbpic img{object-fit:contain}
 .pill{display:inline-block;background:var(--ink);color:var(--bg);border-radius:99px;padding:1px 9px;font-size:11px}
 .dim{color:var(--dim)}
 /* header */
@@ -193,7 +195,7 @@ footer .cols{row-gap:40px}
   <section class="wrap head">
     <div class="cols meta"><span class="mono pill">Letter No. 1</span><time class="mono" datetime="2026-12-11">12/11/2026</time></div>
     <h1>“I’m trying to think, don’t confuse me with facts”</h1>
-    <figure class="hero"><div class="pic" data-scene="stoa"></div><figcaption class="mono">The painted porch at first light. Illustration for KOR.</figcaption></figure>
+    <figure class="hero"><div class="pic" data-scene="bust"></div><figcaption class="mono">A bust in black stone.</figcaption></figure>
   </section>
 
   <section class="wrap cols intro">
@@ -205,7 +207,7 @@ footer .cols{row-gap:40px}
     <div class="galbar"><button class="btn mono" id="galt" aria-expanded="true" aria-controls="thumbs">Images [3]</button></div>
     <div id="thumbs">
       <ul class="thumbs">
-        <li><button aria-label="Open image 1, the painted porch at first light"><div class="pic" data-scene="stoa"></div></button></li>
+        <li><button aria-label="Open image 1, a bust in black stone"><div class="pic" data-scene="bust"></div></button></li>
         <li><button aria-label="Open image 2, a Doric capital against the sky"><div class="pic" data-scene="cap"></div></button></li>
         <li><button aria-label="Open image 3, an Athenian drinking cup"><div class="pic" data-scene="cup"></div></button></li>
       </ul>
@@ -359,6 +361,7 @@ SC.cup=(p,fit)=>{const W=900,H=600,bowl='M230 250H670C655 300 560 328 480 334H42
   return svg(p,W,H,'A black Greek drinking cup, a kylix, against a blue ground',d,fit)};
 
 let uid=0;
+SC.bust=()=>'<img src="img/hero.webp" width="2000" height="989" alt="A bust of a young man carved in black stone, lit from the left against grey" decoding="async">';
 const paint=(el,fit)=>{const f=SC[el.dataset.scene];if(f)el.innerHTML=f('p'+(uid++),fit)};
 $$('[data-scene]').forEach(el=>paint(el));
 
@@ -378,7 +381,7 @@ $('#close').addEventListener('click',()=>menu(false));
 nav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden)menu(false)});
 
-const G=[['stoa','The painted porch at first light. Illustration for KOR.'],['cap','The Doric order of the Athenian colonnades.'],['cup','A kylix, the drinking cup of classical Athens.']];
+const G=[['bust','A bust in black stone.'],['cap','The Doric order of the Athenian colonnades.'],['cup','A kylix, the drinking cup of classical Athens.']];
 const th=$('#thumbs'),gt=$('#galt'),lb=$('#lb'),lp=$('#lbpic');let gi=0;
 gt.addEventListener('click',()=>{const o=th.hidden;th.hidden=!o;gt.setAttribute('aria-expanded',String(o))});
 const show=i=>{gi=(i+G.length)%G.length;lp.dataset.scene=G[gi][0];paint(lp,'xMidYMid meet');$('#lbcap').textContent=`${gi+1} of ${G.length}. ${G[gi][1]}`};
